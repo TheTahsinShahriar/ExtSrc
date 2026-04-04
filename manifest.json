@@ -1,5 +1,5 @@
 {
-  "name": "ExtSrc Downloader",
+  "name": "ExtSrc",
   "short_name": "ExtSrc",
   "description": "Download and convert browser extension packages (.crx, .xpi) seamlessly.",
   "start_url": "/",

@@ -1,4 +1,15 @@
 let isInvalid = false;
+
+// Dynamic Tab Title
+const originalTitle = "Extension Source Code Downloader";
+const isPWA = window.matchMedia('(display-mode: standalone)').matches;
+
+window.addEventListener("focus", () => document.title = originalTitle);
+window.addEventListener("blur", () => {
+    // Keep full title for PWA window, only shrink for browser tabs
+    if (!isPWA) document.title = "ExtSrc";
+});
+
 const inputField = document.getElementById('extensionInput');
 const downloadButton = document.getElementById('downloadButton');
 
