@@ -61,10 +61,10 @@ function updateDownloadOptions() {
     const downloadType = document.getElementById('downloadType');
 
     const options = {
-        chrome: ['crx'],
-        edge: ['crx'],
-        firefox: ['xpi', 'zip'],
-        opera: ['crx']
+        chrome: ['zip', 'crx'],
+        edge: ['zip', 'crx'],
+        firefox: ['zip', 'xpi'],
+        opera: ['zip', 'crx']
     };
 
     downloadType.innerHTML = "";
@@ -134,26 +134,38 @@ downloadButton.addEventListener('click', function (event) {
     // Route through the local Vercel proxy to bypass CORS for Chromium browsers
     let fetchUrl = downloadUrl;
     if (browser === "chrome" || browser === "edge" || browser === "opera") {
-        fetchUrl = `/api/download?id=${extensionId}&browser=${browser}`;
+        fetchUrl = `/api/download?id=${extensionId}&browser=${browser}&format=${downloadType}`;
     }
 
     fetch(fetchUrl)
         .then(response => {
+            if (response.status === 404 && fetchUrl.includes('/api/download')) {
+                throw new Error("MISSING_API");
+            }
             if (!response.ok) throw new Error("Fetch failed");
             return response.blob();
         })
         .then(blob => {
             downloadBlob(blob, expectedFilename);
-            showToast("Download complete!", "success", 3000);
+            if (downloadType === "crx") {
+                showToast("If Chrome says 'Blocked • Unknown source', open downloads and select 'Download suspicious file' to keep it.", "success", 8000);
+            } else {
+                showToast("Download complete!", "success", 3000);
+            }
             setButtonLoading(downloadButton, false);
         })
         .catch(err => {
-            console.warn("Preload failed (likely CORS), falling back to iframe:", err);
+            if (err.message === "MISSING_API") {
+                console.warn("Vercel Serverless API missing. Falling back to direct store download.");
+                showToast("Serverless Proxy missing. Deploy to Vercel for perfect downloads. Falling back to direct download - you may need to 'Keep' the file manually.", "error", 8000);
+            } else {
+                console.warn("Preload failed (likely CORS), falling back to iframe:", err);
+            }
             
-            // Fallback: iframe download bypasses the inline install full-page block
+            // Fallback: iframe download utilizing original direct store URL
             const iframe = document.createElement("iframe");
             iframe.style.display = "none";
-            iframe.src = downloadUrl;
+            iframe.src = downloadUrl; // Original URL, not the Vercel fetch URL
             document.body.appendChild(iframe);
             
             setTimeout(() => {
@@ -162,7 +174,13 @@ downloadButton.addEventListener('click', function (event) {
                 }
             }, 10000);
 
-            showToast("Downloading... Note: Server enforced the original filename.", "success", 6000);
+            if (err.message !== "MISSING_API") {
+                if (downloadType === "crx") {
+                    showToast("If Chrome says 'Blocked • Unknown source', open downloads and select 'Download suspicious file' to keep it.", "success", 8000);
+                } else {
+                    showToast("Downloading... Note: Server enforced the original filename.", "success", 6000);
+                }
+            }
             setButtonLoading(downloadButton, false);
         });
 });
