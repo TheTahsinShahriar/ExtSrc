@@ -117,7 +117,7 @@ downloadButton.addEventListener('click', function (event) {
 
     if (!input || !extensionId) {
         inputField.style.borderColor = getThemeColor('--input-error-color', '#b44dff');
-        showToast("Please enter a valid Extension ID or URL.");
+        showToast("Please enter a valid Extension URL.");
         isInvalid = true;
         return;
     }
@@ -142,6 +142,9 @@ downloadButton.addEventListener('click', function (event) {
             if (response.status === 404 && fetchUrl.includes('/api/download')) {
                 throw new Error("MISSING_API");
             }
+            if (response.status >= 500) {
+                throw new Error("SERVER_LIMIT");
+            }
             if (!response.ok) throw new Error("Fetch failed");
             return response.blob();
         })
@@ -158,8 +161,11 @@ downloadButton.addEventListener('click', function (event) {
             if (err.message === "MISSING_API") {
                 console.warn("Vercel Serverless API missing. Falling back to direct store download.");
                 showToast("Serverless Proxy missing. Deploy to Vercel for perfect downloads. Falling back to direct download - you may need to 'Keep' the file manually.", "error", 8000);
+            } else if (err.message === "SERVER_LIMIT" && downloadType === "zip") {
+                console.warn("Extension exceeds Vercel payload limits. Falling back to raw CRX.");
+                showToast("Extension too large for auto-zip! Downloading raw format instead—please drag and drop it into the converter.", "error", 10000);
             } else {
-                console.warn("Preload failed (likely CORS), falling back to iframe:", err);
+                console.warn("Preload failed (likely CORS or limits), falling back to iframe:", err);
             }
             
             // Fallback: iframe download utilizing original direct store URL
@@ -174,7 +180,7 @@ downloadButton.addEventListener('click', function (event) {
                 }
             }, 10000);
 
-            if (err.message !== "MISSING_API") {
+            if (err.message !== "MISSING_API" && err.message !== "SERVER_LIMIT") {
                 if (downloadType === "crx") {
                     showToast("If Chrome says 'Blocked • Unknown source', open downloads and select 'Download suspicious file' to keep it.", "success", 8000);
                 } else {
@@ -208,11 +214,6 @@ function extractExtensionId(input, browser) {
         firefox: /addons(?:-dev)?\.(?:mozilla\.org|allizom\.org|thunderbird\.net)\/[^\/]+\/(?:firefox|thunderbird)\/addon\/([^\/?]+)/,
         opera: /(?:addons.opera.com\/.*?\/extensions\/details\/)([a-zA-Z0-9_-]+)(?=\/|$)/
     };
-
-    // If input is already an extension ID, return it directly
-    if ((browser === "firefox" || browser === "opera") && /^[a-zA-Z0-9_-]+$/.test(input)) {
-        return input;
-    }
 
     const match = patterns[browser]?.exec(input);
     return match ? match[1].toLowerCase() : null;
@@ -378,4 +379,16 @@ function downloadBlob(blob, fileName) {
 
     // Prevent memory leak
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// Ensure the dropdown starts correctly
+updateDownloadOptions();
+
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(error => {
+            console.log('ServiceWorker registration failed: ', error);
+        });
+    });
 }

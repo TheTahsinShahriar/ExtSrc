@@ -1,0 +1,17 @@
+{
+  "name": "ExtSrc Downloader",
+  "short_name": "ExtSrc",
+  "description": "Download and convert browser extension packages (.crx, .xpi) seamlessly.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061017",
+  "theme_color": "#061017",
+  "icons": [
+    {
+      "src": "svgs/ExtSrc.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -9,20 +9,21 @@
     <meta property="og:title" content="ExtSrc - Extension Source Code Downloader">
     <meta property="og:description" content="A clean interface for downloading and converting browser extension packages.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="../svgs/ExtSrc.svg">
+    <meta property="og:image" content="svgs/ExtSrc.svg">
     <title>ExtSrc</title>
-    <link rel="icon" href="../svgs/ExtSrc.svg" type="image/svg+xml">
+    <link rel="icon" href="svgs/ExtSrc.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script defer src="../script.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body>
     <div class="app-wrapper">
         <header class="app-header">
             <h1 class="logo-wrapper">
-                <img src="../svgs/ExtSrc.svg" alt="ExtSrc Logo" class="main-logo">
+                <img src="svgs/ExtSrc.svg" alt="ExtSrc Logo" class="main-logo">
                 <span class="main-title">ExtSrc</span>
             </h1>
             <p class="tagline">Extract Source Code for Any Extension</p>
@@ -32,15 +33,15 @@
                 <form id="extensionForm">
                     <div class="browser-selection">
                         <input type="radio" id="chrome" name="browser" value="chrome" class="browser-input" checked>
-                        <label for="chrome" class="browser-label" aria-label="Chrome Web Store"><img src="../svgs/chrome.svg" alt="Chrome" width="30" height="30"></label>
+                        <label for="chrome" class="browser-label" aria-label="Chrome Web Store"><img src="svgs/chrome.svg" alt="Chrome" width="30" height="30"></label>
                         <input type="radio" id="edge" name="browser" value="edge" class="browser-input">
-                        <label for="edge" class="browser-label" aria-label="Microsoft Edge Add-ons"><img src="../svgs/edge.svg" alt="Edge" width="30" height="30"></label>
+                        <label for="edge" class="browser-label" aria-label="Microsoft Edge Add-ons"><img src="svgs/edge.svg" alt="Edge" width="30" height="30"></label>
                         <input type="radio" id="firefox" name="browser" value="firefox" class="browser-input">
-                        <label for="firefox" class="browser-label" aria-label="Firefox Add-ons"><img src="../svgs/firefox.svg" alt="Firefox" width="30" height="30"></label>
+                        <label for="firefox" class="browser-label" aria-label="Firefox Add-ons"><img src="svgs/firefox.svg" alt="Firefox" width="30" height="30"></label>
                         <input type="radio" id="opera" name="browser" value="opera" class="browser-input">
-                        <label for="opera" class="browser-label" aria-label="Opera Add-ons"><img src="../svgs/opera.svg" alt="Opera" width="30" height="30"></label>
+                        <label for="opera" class="browser-label" aria-label="Opera Add-ons"><img src="svgs/opera.svg" alt="Opera" width="30" height="30"></label>
                     </div>
-                    <input type="text" id="extensionInput" placeholder="Enter Extension ID or URL" aria-label="Extension ID or URL">
+                    <input type="text" id="extensionInput" placeholder="Enter Extension URL" aria-label="Extension URL">
                     <select id="downloadType" aria-label="Download format">
                         <option value="zip">Download as .zip</option>
                     </select>
@@ -53,7 +54,7 @@
             <div class="upload-card">
                 <h2>Convert to .zip</h2>
                 <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload CRX or XPI file">
-                    <img src="../svgs/file-upload.svg" alt="Upload" width="36" height="36">
+                    <img src="svgs/file-upload.svg" alt="Upload" width="36" height="36">
                     <p id="dropText">Drop your .crx or .xpi file here or click to browse</p>
                     <input type="file" id="fileInput" accept=".crx, .xpi" hidden>
                 </div>

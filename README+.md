@@ -1,4 +1,3 @@
-# ExtSrc: The Owner's Manual (README+)
 
 [← Back to Main README](README.md)
 
@@ -13,6 +12,7 @@ ExtSrc operates with a hybrid architecture. It relies intensely on modern front-
 ExtSrc is functionally built on:
 * **Vanilla HTML5/CSS3:** Structured for accessibility and styled with a modular architecture using advanced flexbox logic.
 * **Vanilla ES6 JavaScript:** No heavy build tools locally (e.g., Webpack/Vite) or bloated frameworks (React/Vue). 
+* **Progressive Web App (PWA):** Features a robust Service Worker (`sw.js`) and Web Manifest to allow native desktop installations and seamless offline caching of assets.
 * **Vercel Serverless Function:** A minimal Node.js handler (`api/download.js`) intercepts requests for Chromium extensions to bypass `Access-Control-Allow-Origin` (CORS) blocks and suppress inline install triggers.
 * **Blob & FileReader APIs:** Used heavily for local binary file manipulation and conversion.
 
@@ -35,11 +35,6 @@ return new Blob([new Uint8Array(arraybuffer, zipStartOffset)], { type: "applicat
 
 ---
 
-## Requirements
-* **Operating System:** Windows, macOS, Linux
-* **Browser:** Any modern browser supporting ES6, CSS Grid/Flexbox, `Blob()`, and `FileReader()`. (Chrome 80+, Firefox 75+, Edge 80+)
-* **Hosting:** Vercel (or a Node.js compliant serverless runtime for the `/api/` route)
-
 ## File Structure
 ```text
 ExtSrc/
@@ -48,10 +43,12 @@ ExtSrc/
 ├── index.html       # The application DOM and layout
 ├── style.css        # Glassmorphic themes and responsive logic
 ├── script.js        # Core logic: URL parsing, Blob manipulation, Downloads
-├── README.md        # The Storefront
-├── README+.md       # The Technical Deep Dive (You are here)
+├── manifest.json    # PWA configuration and identity
+├── sw.js            # PWA Service Worker for caching
+├── README.md
+├── README+.md       # Technical Deep Dive (You are here)
 └── svgs/            # All vector assets
-    ├── ExtSrc.svg   # Main Application UI
+    ├── ExtSrc.svg   # ExtSrc Logo
     ├── chrome.svg
     ├── edge.svg
     ├── firefox.svg
@@ -63,12 +60,6 @@ ExtSrc/
 ---
 
 ## Troubleshooting
-
-### Issue: "Download failed" on Firefox XPI inside Local Environment
-**Cause:** When attempting to use the "Convert to ZIP" function directly via a URL download on Firefox, the browser's aggressive CORS (Cross-Origin Resource Sharing) policy may block `fetch()` requests to `addons.mozilla.org` if you are running `index.html` via `file:///`.
-**Fix:** Run a local development server. If you have Python installed, simply open a terminal in the project directory and run:
-`python -m http.server`
-Then navigate to `http://localhost:8000`.
 
 ### Issue: The converted ZIP is corrupted
 **Cause:** The uploaded `.crx` file might be malformed, or it might be an exceptionally old v1 CRX extension.
@@ -86,15 +77,8 @@ Mozilla hosts Extensions on several different domains depending on the environme
 
 ---
 
-## Design Philosophy
-ExtSrc was built with a relentless focus on **Premium Aesthetics** and **Responsive Flow**. 
-
-* **Glassmorphism:** The UI relies on stacked translucent layers (`backdrop-filter: blur(12px)`) to create depth.
-* **Fluid Typography & Sizing:** Extensively utilizes CSS `clamp()` to mathematically scale the logo and typography seamlessly between tiny mobile viewports and 4k ultrawide displays.
-* **Organic Motion:** Background elements avoid sharp transitions, opting instead for infinite, easing "breathing" `@keyframes` to create a living, polished feel.
-
 <br>
-<div align="center">
+<div align="left">
   <p>Copyright (C) 2026 Tahsin Shahriar</p>
   <p>Licensed under the GNU GPLv3 License</p>
 </div>
