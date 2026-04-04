@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ExtSrc - Extension Source Code Downloader. Download source code for browser extensions from various stores.">
+    <meta name="keywords" content="ExtSrc, extension source code, download CRX, download XPI, browser extension downloader">
+    <meta property="og:title" content="ExtSrc - Extension Source Code Downloader">
+    <meta property="og:description" content="A clean interface for downloading and converting browser extension packages.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="../svgs/ExtSrc.svg">
+    <title>ExtSrc</title>
+    <link rel="icon" href="../svgs/ExtSrc.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="../script.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <h1 class="logo-wrapper">
+                <img src="../svgs/ExtSrc.svg" alt="ExtSrc Logo" class="main-logo">
+                <span class="main-title">ExtSrc</span>
+            </h1>
+            <p class="tagline">Extract Source Code for Any Extension</p>
+        </header>
+        <div class="container">
+            <div class="glass-card">
+                <form id="extensionForm">
+                    <div class="browser-selection">
+                        <input type="radio" id="chrome" name="browser" value="chrome" class="browser-input" checked>
+                        <label for="chrome" class="browser-label" aria-label="Chrome Web Store"><img src="../svgs/chrome.svg" alt="Chrome" width="30" height="30"></label>
+                        <input type="radio" id="edge" name="browser" value="edge" class="browser-input">
+                        <label for="edge" class="browser-label" aria-label="Microsoft Edge Add-ons"><img src="../svgs/edge.svg" alt="Edge" width="30" height="30"></label>
+                        <input type="radio" id="firefox" name="browser" value="firefox" class="browser-input">
+                        <label for="firefox" class="browser-label" aria-label="Firefox Add-ons"><img src="../svgs/firefox.svg" alt="Firefox" width="30" height="30"></label>
+                        <input type="radio" id="opera" name="browser" value="opera" class="browser-input">
+                        <label for="opera" class="browser-label" aria-label="Opera Add-ons"><img src="../svgs/opera.svg" alt="Opera" width="30" height="30"></label>
+                    </div>
+                    <input type="text" id="extensionInput" placeholder="Enter Extension ID or URL" aria-label="Extension ID or URL">
+                    <select id="downloadType" aria-label="Download format">
+                        <option value="crx">Download as CRX</option>
+                    </select>
+                    <button type="submit" id="downloadButton"><span class="btn-text">Start Download</span><span class="btn-spinner" hidden></span></button>
+                </form>
+            </div>
+            <div class="upload-card">
+                <h2>Convert to .zip</h2>
+                <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload CRX or XPI file">
+                    <img src="../svgs/file-upload.svg" alt="Upload" width="36" height="36">
+                    <p id="dropText">Drop your .crx or .xpi file here or click to browse</p>
+                    <input type="file" id="fileInput" accept=".crx, .xpi" hidden>
+                </div>
+                <p id="fileName" class="file-name"></p>
+                <button id="convertButton"><span class="btn-text">Convert and Download</span><span class="btn-spinner" hidden></span></button>
+            </div>
+        </div>
+    </div>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <footer class="site-footer">
+        <a href="https://github.com/TheTahsinShahriar/ExtSrc" target="_blank" rel="noopener noreferrer" class="footer-glass-pill" aria-label="View ExtSrc on GitHub">
+            <img src="../svgs/github.svg" alt="GitHub" width="20" height="20">
+            <span class="footer-text">View on GitHub</span>
+        </a>
+    </footer>
+</body>
+</html>
+
+
+
