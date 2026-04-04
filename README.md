@@ -7,7 +7,7 @@
 
   [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](https://www.gnu.org/licenses/gpl-3.0)
   [![Platform: Web](https://img.shields.io/badge/Platform-Web-blue)](#)
-  [![100% Client-Side](https://img.shields.io/badge/100%25-Client--Side-orange)](#)
+  [![Vercel Serverless](https://img.shields.io/badge/Vercel-Serverless-black)](#)
 
   [**Read the Technical Deep Dive (README+.md)**](README+.md)
 </div>
@@ -15,12 +15,12 @@
 ---
 
 ## Overview
-Browser extensions run in a privileged space, yet inspecting their source code before installing them can be unnecessarily complicated. **ExtSrc** eliminates the friction. It is a completely client-side, purely local web application that grabs the raw source code (`.zip`, `.crx`, or `.xpi`) of any extension from the Chrome, Firefox, Opera, or Edge addon stores.
+Browser extensions run in a privileged space, yet inspecting their source code before installing them can be unnecessarily complicated. **ExtSrc** eliminates the friction. It leverages front-end interfaces and a lightweight Vercel serverless proxy to securely grab the raw source code (`.zip`, `.crx`, or `.xpi`) of any extension from the Chrome, Firefox, Opera, or Edge addon stores.
 
-No servers, no tracking, no Node.js required. Just pure, beautiful Javascript.
+No database, no tracking, and no heavy backend state required. Just elegant Javascript and a clean API route.
 
 ## Key Benefits
-* **100% Client-Side:** Everything runs locally in your browser. No extension data passes through a third-party server.
+* **Bypass Store Restrictions:** Utilizing a lightweight serverless handler on Vercel to bypass aggressive CORS & inline-install blocking architectures.
 * **Universal Converter:** Instantly convert `.crx` or `.xpi` files directly into `.zip` archives.
 * **Multi-Store Support:** Works seamlessly with the Chrome Web Store, Firefox Add-ons, Microsoft Edge Add-ons, and Opera Add-ons.
 * **Premium UI:** A meticulously crafted, responsive glassmorphic interface with breathing mesh gradients and scalable vector graphics.

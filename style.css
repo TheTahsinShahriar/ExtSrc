@@ -39,16 +39,16 @@ input::placeholder, #extensionInput::placeholder { color: rgba(223,246,255,0.42)
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid rgba(86,219,255,0.4); outline-offset: 2px; }
 option { background: #08131d; color: var(--text); }
 ::selection { background-color: rgba(86,219,255,0.2); color: var(--text); }
-button { width: 100%; padding: 12px; font-size: 1rem; border-radius: 4px; border: 1px solid rgba(86,219,255,0.18); outline: none; color: #04131c; font-weight: 700; cursor: pointer; margin-top: 0.75rem; margin-bottom: 0.3rem; background: linear-gradient(135deg, #56dbff 0%, #9dffb0 100%); box-shadow: 0 16px 28px rgba(0,0,0,0.2); transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
-button:hover, button:active { transform: translateY(-1px); filter: brightness(1.04); }
+button, .download-btn { width: 100%; padding: 12px; font-size: 1rem; border-radius: 4px; border: 1px solid rgba(86,219,255,0.18); outline: none; color: #04131c; font-weight: 700; cursor: pointer; margin-top: 0.75rem; margin-bottom: 0.3rem; background: linear-gradient(135deg, #56dbff 0%, #9dffb0 100%); box-shadow: 0 16px 28px rgba(0,0,0,0.2); transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; }
+button:hover, button:active, .download-btn:hover, .download-btn:active { transform: translateY(-1px); filter: brightness(1.04); }
 .upload-card button { margin-top: 1rem; background: linear-gradient(135deg, #0f2734, #143849); color: var(--text); }
 #convertButton:disabled { opacity: 0.75; pointer-events: none; box-shadow: none; }
 .btn-spinner { width: 18px; height: 18px; border: 2px solid rgba(4,19,28,0.22); border-top-color: currentColor; border-radius: 50%; animation: spin 0.6s linear infinite; }
 .upload-card .btn-spinner { border-color: rgba(223,246,255,0.32); }
 @keyframes spin { to { transform: rotate(360deg); } }
-button.loading { pointer-events: none; opacity: 0.85; }
-button.loading .btn-text { display: none; }
-button.loading .btn-spinner { display: inline-block; }
+button.loading, .download-btn.loading { pointer-events: none; opacity: 0.85; }
+button.loading .btn-text, .download-btn.loading .btn-text { display: none; }
+button.loading .btn-spinner, .download-btn.loading .btn-spinner { display: inline-block; }
 .drop-zone { border: 1px dashed rgba(86,219,255,0.28); padding: 1.75rem; cursor: pointer; border-radius: 4px; transition: 0.25s ease-in-out; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.015); }
 .drop-zone p { word-wrap: break-word; max-width: 90%; text-align: center; font-size: 0.9rem; color: var(--muted); }
 .drop-zone:hover { background: rgba(86,219,255,0.04); }

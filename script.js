@@ -1,5 +1,6 @@
 let isInvalid = false;
 const inputField = document.getElementById('extensionInput');
+const downloadButton = document.getElementById('downloadButton');
 
 function getThemeColor(variableName, fallback) {
     const value = getComputedStyle(document.documentElement).getPropertyValue(variableName).trim();
@@ -77,18 +78,7 @@ function updateDownloadOptions() {
 updateDownloadOptions();
 
 // Detect browser from input URL and reset invalid state
-inputField.addEventListener("input", function () {
-    const value = this.value.trim();
-
-    // Detect browser from URL
-    detectBrowserFromUrl(value);
-
-    // Reset invalid border
-    if (isInvalid) {
-        inputField.style.borderColor = '';
-        isInvalid = false;
-    }
-});
+// (Moved into the new input event listener above)
 
 function detectBrowserFromUrl(input) {
     const urlPatterns = {
@@ -115,12 +105,13 @@ function detectBrowserFromUrl(input) {
     }
 }
 
-// Handle extension download logic
-function downloadExtension() {
-    const input = inputField.value.trim();
-    const browserElement = document.querySelector('input[name="browser"]:checked');
-    const browser = browserElement.value;
+// Handle button click with preload fallback logic
+downloadButton.addEventListener('click', function (event) {
+    event.preventDefault(); // Stop native navigation
+
+    const browser = document.querySelector('input[name="browser"]:checked').value;
     const downloadType = document.getElementById('downloadType').value;
+    const input = inputField.value.trim();
     const extensionId = extractExtensionId(input, browser);
     const downloadUrl = getDownloadUrl(browser, extensionId);
 
@@ -136,8 +127,60 @@ function downloadExtension() {
         return;
     }
 
-    window.location.href = downloadUrl;
-}
+    // Attempt to preload the file into memory to enforce lowercase filename and avoid browser warnings
+    const expectedFilename = `${extensionId.toLowerCase()}.${downloadType.toLowerCase()}`;
+    setButtonLoading(downloadButton, true);
+
+    // Route through the local Vercel proxy to bypass CORS for Chromium browsers
+    let fetchUrl = downloadUrl;
+    if (browser === "chrome" || browser === "edge" || browser === "opera") {
+        fetchUrl = `/api/download?id=${extensionId}&browser=${browser}`;
+    }
+
+    fetch(fetchUrl)
+        .then(response => {
+            if (!response.ok) throw new Error("Fetch failed");
+            return response.blob();
+        })
+        .then(blob => {
+            downloadBlob(blob, expectedFilename);
+            showToast("Download complete!", "success", 3000);
+            setButtonLoading(downloadButton, false);
+        })
+        .catch(err => {
+            console.warn("Preload failed (likely CORS), falling back to iframe:", err);
+            
+            // Fallback: iframe download bypasses the inline install full-page block
+            const iframe = document.createElement("iframe");
+            iframe.style.display = "none";
+            iframe.src = downloadUrl;
+            document.body.appendChild(iframe);
+            
+            setTimeout(() => {
+                if (document.body.contains(iframe)) {
+                    document.body.removeChild(iframe);
+                }
+            }, 10000);
+
+            showToast("Downloading... Note: Server enforced the original filename.", "success", 6000);
+            setButtonLoading(downloadButton, false);
+        });
+});
+
+// Detection and cleanup
+inputField.addEventListener("input", function () {
+    const value = this.value.trim();
+    detectBrowserFromUrl(value);
+    
+    if (isInvalid) {
+        inputField.style.borderColor = '';
+        isInvalid = false;
+    }
+});
+
+document.querySelectorAll('.browser-input').forEach(input => {
+    input.addEventListener('change', updateDownloadOptions);
+});
 
 // Extract extension ID from the URL based on the browser type
 function extractExtensionId(input, browser) {
@@ -154,7 +197,7 @@ function extractExtensionId(input, browser) {
     }
 
     const match = patterns[browser]?.exec(input);
-    return match ? match[1] : null;
+    return match ? match[1].toLowerCase() : null;
 }
 
 // Get the base download URL for each browser
@@ -198,7 +241,7 @@ function convertXpiToZip(url, extensionId) {
         .then(response => response.arrayBuffer())
         .then(arrayBuffer => {
             const blob = new Blob([arrayBuffer], { type: "application/zip" });
-            downloadBlob(blob, extensionId + ".zip");
+            downloadBlob(blob, extensionId.toLowerCase() + ".zip");
             showToast("ZIP file ready!", "success", 3000);
         })
         .catch((error) => {
@@ -278,7 +321,8 @@ function convertFileToZip(file) {
             zipBlob = new Blob([arrayBuffer], { type: "application/zip" });
         }
 
-        downloadBlob(zipBlob, file.name.replace(/\.[^.]+$/, ".zip"));
+        const fileNameBase = file.name.replace(/\.[^.]+$/, "");
+        downloadBlob(zipBlob, fileNameBase.toLowerCase() + ".zip");
         showToast("Converted successfully!", "success", 3000);
         setButtonLoading(convertButton, false);
     };

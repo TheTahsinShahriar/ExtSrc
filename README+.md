@@ -7,14 +7,14 @@ This document serves as the technical deep dive for ExtSrc, covering architectur
 ---
 
 ## Technical Deep Dive
-
-ExtSrc operates entirely within the constraints of front-end browser JavaScript. It cleverly bypasses the need for a backend by leveraging the exact same programmatic HTTP endpoints that your browser uses to install extensions.
+ExtSrc operates with a hybrid architecture. It relies intensely on modern front-end browser APIs, leaning on a lightweight Vercel serverless proxy only when absolutely necessary to bypass restrictive browser security policies on `.crx` downloads.
 
 ### Architecture
-ExtSrc is a static single-page application built on:
-* **Vanilla HTML5/CSS3:** Structured for accessibility and styled with a modular CSS architecture using advanced flexbox logic, CSS variables, and keyframe animations.
-* **Vanilla ES6 JavaScript:** No build tools (Webpack/Vite) or heavy frameworks (React/Vue). 
-* **Blob & FileReader APIs:** Used heavily for local binary file manipulation.
+ExtSrc is functionally built on:
+* **Vanilla HTML5/CSS3:** Structured for accessibility and styled with a modular architecture using advanced flexbox logic.
+* **Vanilla ES6 JavaScript:** No heavy build tools locally (e.g., Webpack/Vite) or bloated frameworks (React/Vue). 
+* **Vercel Serverless Function:** A minimal Node.js handler (`api/download.js`) intercepts requests for Chromium extensions to bypass `Access-Control-Allow-Origin` (CORS) blocks and suppress inline install triggers.
+* **Blob & FileReader APIs:** Used heavily for local binary file manipulation and conversion.
 
 ### The Conversion Magic (CRX to ZIP)
 A `.crx` file is not a proprietary format; it is simply a standard ZIP archive prepended with a custom Google header holding public keys and signatures. 
@@ -38,11 +38,13 @@ return new Blob([new Uint8Array(arraybuffer, zipStartOffset)], { type: "applicat
 ## Requirements
 * **Operating System:** Windows, macOS, Linux
 * **Browser:** Any modern browser supporting ES6, CSS Grid/Flexbox, `Blob()`, and `FileReader()`. (Chrome 80+, Firefox 75+, Edge 80+)
-* **Dependencies:** None.
+* **Hosting:** Vercel (or a Node.js compliant serverless runtime for the `/api/` route)
 
 ## File Structure
 ```text
 ExtSrc/
+├── api/             # Vercel Serverless Functions
+│   └── download.js  # Serverless proxy to bypass CORS
 ├── index.html       # The application DOM and layout
 ├── style.css        # Glassmorphic themes and responsive logic
 ├── script.js        # Core logic: URL parsing, Blob manipulation, Downloads
@@ -77,7 +79,7 @@ Then navigate to `http://localhost:8000`.
 ## FAQ
 
 **Does ExtSrc track what extensions I download?**
-Absolutely not. ExtSrc is entirely static. There is no telemetry, no analytics, and no phoning home. All download redirects happen directly between your browser and the official extension stores.
+Absolutely not. There is no telemetry, analytics, or database. Your request goes directly from the Vercel edge/serverless proxy layer to the official store, and the binary data streams back to you instantly. It's essentially an invisible pipe.
 
 **How does Firefox downloading work dynamically?**
 Mozilla hosts Extensions on several different domains depending on the environment and standard (`addons.mozilla.org`, `addons.allizom.org`, `addons.thunderbird.net`). ExtSrc uses Regex pattern matching on your input URL to determine exactly which Mozilla endpoint to synthesize the `latest` `.xpi` fetch request against.
