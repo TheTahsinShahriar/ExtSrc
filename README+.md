@@ -16,7 +16,7 @@ ExtSrc is functionally built on:
 * **Vercel Serverless Function:** A minimal Node.js handler (`api/download.js`) intercepts requests for Chromium extensions to bypass `Access-Control-Allow-Origin` (CORS) blocks and suppress inline install triggers.
 * **Blob & FileReader APIs:** Used heavily for local binary file manipulation and conversion.
 
-### The Conversion Magic (CRX to ZIP)
+### The Conversion Logic (CRX to ZIP)
 A `.crx` file is not a proprietary format; it is simply a standard ZIP archive prepended with a custom Google header holding public keys and signatures. 
 
 ExtSrc uses the `FileReader` API to read the `.crx` into an `ArrayBuffer`. It reads the 4th bite of the sequence to determine the CRX version (`v2` or `v3`), calculates the byte-length of the header based on the signature length, and simply slices the `ArrayBuffer` at the exact offset where the ZIP file begins.
@@ -70,15 +70,26 @@ ExtSrc/
 ## FAQ
 
 **Does ExtSrc track what extensions I download?**
+
 Absolutely not. There is no telemetry, analytics, or database. Your request goes directly from the Vercel edge/serverless proxy layer to the official store, and the binary data streams back to you instantly. It's essentially an invisible pipe.
 
+**Why does my browser still flag the download?**
+
+Modern browsers are cautious about `.crx` and `.xpi` files because they can contain executable code. While the Vercel proxy avoids *automatic* blocks, your browser may still ask you to "Keep" the file as a standard security precaution.
+
 **How does Firefox downloading work dynamically?**
+
 Mozilla hosts Extensions on several different domains depending on the environment and standard (`addons.mozilla.org`, `addons.allizom.org`, `addons.thunderbird.net`). ExtSrc uses Regex pattern matching on your input URL to determine exactly which Mozilla endpoint to synthesize the `latest` `.xpi` fetch request against.
+
+**Is there a limit on file size?**
+
+The serverless function on Vercel has a standard execution payload limit. For exceptionally large extensions (>50MB), the serverless proxy fetch might timeout.
+**Workaround:** For these rare cases, you can simply download the `.crx` or `.xpi` file and use the **Convert to .zip** feature. Since the conversion logic is handled entirely by your browser's `FileReader` and `ArrayBuffer` APIs, it is not subject to any server-side file size restrictions.
 
 ---
 
 <br>
 <div align="left">
-  <p>Copyright (C) 2026 Tahsin Shahriar</p>
+  <p>Copyright © 2026 Tahsin Shahriar</p>
   <p>Licensed under the GNU GPLv3 License</p>
 </div>
