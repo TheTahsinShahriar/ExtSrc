@@ -19,7 +19,7 @@ Browser extensions run in a privileged space, yet inspecting their source code c
 No database, no tracking, and no heavy backend state required. Just elegant Javascript and a clean API route.
 
 ### ExtSrc UI Screenshot
-[![ExtSrc Interface](./UI%20Screenshot.png)](https://extsrc.vercel.app/)
+[![ExtSrc Interface](https://raw.githubusercontent.com/TheTahsinShahriar/ExtSrc/main/UI%20Screenshot.png)](https://extsrc.vercel.app/)
 
 ## Key Benefits
 * **Bypass Browser Restrictions:** Leverages a serverless proxy on Vercel to smoothly fetch files that browsers typically block or flag as restricted.
@@ -52,6 +52,7 @@ No database, no tracking, and no heavy backend state required. Just elegant Java
 **Tahsin Shahriar**
 
 
+---
 <div align="center">
 
 ### ⭐ If you enjoy using ExtSrc, consider starring the repository!
