@@ -1,60 +1,47 @@
 <div align="center">
-  <img src="svgs/ExtSrc.svg" alt="ExtSrc Logo" width="200">
-  
-  # ExtSrc
-  
-  *Extract Source Code for Any Browser Extension.*
 
-  [![Platform: Web](https://img.shields.io/badge/Platform-Web-0070f3?style=for-the-badge)](#)
-  [![Vercel Serverless](https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white)](#)
-  [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-34A853?style=for-the-badge)](https://www.gnu.org/licenses/gpl-3.0)
+<img src="ExtSrc.png" alt="ExtSrc logo" width="128">
+
+# ExtSrc
+
+*Download the source code of any browser extension.*
+
+[![Open ExtSrc](https://img.shields.io/badge/Open-extsrc.vercel.app-0070f3?style=for-the-badge&logo=vercel&logoColor=white)](https://extsrc.vercel.app) [![License](https://img.shields.io/badge/License-GPLv3-34A853?style=for-the-badge)](LICENSE)
+
+[Download](#download-an-extension) • [Convert](#convert-a-file-to-zip) • [Technical notes](README+.md)
+
+[![The ExtSrc page, with a box for the extension's link and a drop zone for files](UI%20Screenshot.png)](https://extsrc.vercel.app)
 
 </div>
 
----
+Paste an extension's store link and ExtSrc gives you its files as a ZIP. It can also turn a `.crx` or `.xpi` file you already have into a ZIP.
 
-## Overview
-Browser extensions run in a privileged space, yet inspecting their source code can be unnecessarily complicated. **ExtSrc** eliminates the friction. It leverages front-end interfaces and a lightweight Vercel serverless proxy to securely grab the raw source code (`.zip`, `.crx`, or `.xpi`) of any extension from the Chrome, Firefox, Opera, or Edge addon stores.
+| | Store | Formats |
+| :---: | --- | --- |
+| <img src="svgs/chrome.svg" width="28" alt=""> | Chrome Web Store | ZIP, CRX |
+| <img src="svgs/edge.svg" width="28" alt=""> | Microsoft Edge Add-ons | ZIP, CRX |
+| <img src="svgs/firefox.svg" width="28" alt=""> | Firefox Add-ons | ZIP, XPI |
+| <img src="svgs/opera.svg" width="28" alt=""> | Opera Add-ons | ZIP, CRX |
 
-No database, no tracking, and no heavy backend state required. Just elegant Javascript and a clean API route.
+Thunderbird add-ons can be downloaded as XPI and then converted.
 
-### ExtSrc UI Screenshot
-[![ExtSrc Interface](https://raw.githubusercontent.com/TheTahsinShahriar/ExtSrc/main/UI%20Screenshot.png)](https://extsrc.vercel.app/)
+## Download an extension
 
-## Key Benefits
-* **Bypass Browser Restrictions:** Leverages a serverless proxy on Vercel to smoothly fetch files that browsers typically block or flag as restricted.
-* **Universal Converter:** Instantly convert `.crx` or `.xpi` files directly into `.zip` archives.
-* **Multi-Store Support:** Works seamlessly with the Chrome Web Store, Firefox Add-ons, Microsoft Edge Add-ons, and Opera Add-ons.
-* **Speed and Efficiency:** ExtSrc is designed to be fast and efficient, with a clean and simple interface.
-* **Progressive Web App (PWA):** Installs as a standalone application on Windows, macOS, and Linux with full offline support for local file conversion.
+1. Open [extsrc.vercel.app](https://extsrc.vercel.app).
+2. Paste the extension's store link. ExtSrc selects the store for you.
+3. Choose a format and click **Start Download**.
 
----
+## Convert a file to ZIP
 
-## Basic Usage
-
-### Downloading an Extension
-1. Go to [ExtSrc](https://extsrc.vercel.app/)
-2. Paste the full URL of the extension into the input field. The browser store will be detected automatically.
-3. Choose your preferred format (**ZIP**, **CRX**, or **XPI**) and click **Start Download**.
-4. ExtSrc will securely fetch and serve the package directly from the official store.
-
-### Converting to ZIP
-1. Drag and drop any `.crx` or `.xpi` file into the "Convert to .zip" zone.
+1. Drop a `.crx` or `.xpi` file on **Convert to .zip**.
 2. Click **Convert and Download**.
-3. ExtSrc will parse the file headers, extract the raw archive, and instantly prompt a `.zip` download.
 
-> [!TIP]
-> **Looking for technical details or extra info?** Check out the [README+.md](README+.md) for architecture, file structure, FAQ and more.
----
+The conversion runs in your browser, so the file isn't uploaded.
 
-## Author
+## Install as an app
 
-**Tahsin Shahriar**
+ExtSrc is a web app you can install from the browser's address bar. Converting files works offline after your first visit.
 
+## License
 
----
-<div align="center">
-
-### ⭐ If you enjoy using ExtSrc, consider starring the repository!
-
-</div>
+By Tahsin Shahriar, under the [GNU General Public License v3.0](LICENSE).
